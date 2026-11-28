@@ -274,7 +274,7 @@ about = f"""
     ("2023 &ndash; 2027", '<b>Member:</b> AI for Materials Discovery<span class="sub">ENVISION Flagship Grant (VUNI.CEI.FS_0007), VinUniversity &middot; USD 250,000</span>'),
 ])}
 
-<h2>Teaching</h2>
+<h2>Teaching Experience</h2>
 {rows([
     ("Fall 2026", '<b>MECE3070 &ndash; Mechanics of Engineering Materials</b>, Teaching Assistant<span class="sub">VinUniversity</span>'),
     ("Summer 2026", '<b>Scientific Research Talent Camp: Smart Sensing Materials</b>, Instructor<span class="sub">Vingroup Innovation Foundation (VinIF)</span>'),

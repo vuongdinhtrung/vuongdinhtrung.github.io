@@ -92,6 +92,17 @@ def rows(items):
     return "\n".join(out)
 
 
+def news_rows(items):
+    """News items: (when, what, image name in news/, link for the image, alt text)."""
+    out = ['<div class="cv">']
+    for when, what, img, href, alt in items:
+        out.append(f'  <div class="row news"><div class="when">{when}</div><div class="what">{what}</div>'
+                   f'<a class="nimg" href="{href}"><img src="news/{img}.webp" width="240" height="150" '
+                   f'alt="{alt}" loading="lazy"></a></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
 # =====================================================================
 # PUBLICATIONS DATA
 # =====================================================================
@@ -604,14 +615,23 @@ outreach = f"""
 news = f"""
 <h1>In the news</h1>
 <p class="lead">Media coverage of our research and activities.</p>
-{rows([
-    ("Oct 2026", '<a href="https://mp.weixin.qq.com/s/EpFu_jx-Ac0hmXq3cx1Igg"><b>Controllable-Microcrack MXene Bionic Electronic Skin: High-Fidelity Pulse Acquisition for Early Warning of Vascular Health</b></a><span class="sub"><i>Advanced Fiber Materials</i> official WeChat account (in Chinese) &middot; on our skin-inspired electronic skin with controllable microcracks for high-fidelity pulse-wave monitoring</span>'),
-    ("Sep 2026", '<a href="https://cmit.vinuni.edu.vn/%f0%9f%8c%9f-paper-published-in-advanced-fiber-materials-springer-nature-%f0%9f%8c%9f/"><b>Paper published in <i>Advanced Fiber Materials</i> (Springer Nature)</b></a><span class="sub">CMIT, VinUniversity &middot; on our skin-inspired electronic skin with controllable microcracks for high-fidelity pulse-wave monitoring</span>'),
-    ("Sep 2026", '<a href="https://www.youtube.com/watch?v=8tj56NpUAaE"><b>VTV2 S-Tech #74: Multifunctional Fibers with Thermal Drawing Process</b></a><span class="sub">VTV2 television feature (in Vietnamese) &middot; YouTube</span>'),
-    ("Aug 2026", '<a href="https://laidlawscholars.network/posts/i-flew-across-the-world-to-sit-in-silence"><b>I flew across the world to sit in silence</b></a><span class="sub">Laidlaw Scholars Network &middot; a Cornell University student reflects on a research internship in our lab at VinUniversity</span>'),
-    ("Jun 2026", '<a href="https://vinuni.edu.vn/icmit-2026-over-100-leading-materials-scientists-convene-at-vinuniversity/"><b>ICMIT 2026: Over 100 leading materials scientists convene at VinUniversity</b></a><span class="sub">VinUniversity News &middot; the conference I helped organize and where I chaired the Biomaterials &amp; Nanotechnology session</span>'),
-    ("Jun 2026", '<a href="https://vinuni.edu.vn/breakthrough-research-from-vinuniversity-featured-in-the-worlds-top-materials-science-journal-advanced-materials/"><b>Breakthrough research from VinUniversity featured in the world&rsquo;s top materials science journal <i>Advanced Materials</i></b></a><span class="sub">VinUniversity News &middot; on our review of smart fibers for AI-integrated textiles</span>'),
-    ("Jun 2026", '<a href="https://mp.weixin.qq.com/s/oa70RSlYFu8sTNNaiLd0HA"><b>Weaving Intelligence: Thermally Drawn Multimaterial Fibers Toward AI-Enabled Smart Textiles</b></a><span class="sub">Frontiers in Computational Chemistry (<span lang="zh">计算化学前沿</span>) WeChat account (in Chinese) &middot; on our <i>Advanced Materials</i> review of thermally drawn multimaterial fibers for AI-enabled smart textiles</span>'),
+{news_rows([
+    ("Nov 2026", '<a href="news/cmit-outstanding-member-certificate.webp"><b>Recognized as an Outstanding Member of CMIT</b></a><span class="sub">Center for Materials Innovation and Technology (CMIT), VinUniversity &middot; Certificate of Outstanding Member, &ldquo;Celebrating One Year Together&rdquo;, in appreciation of contributions that helped shape CMIT&rsquo;s first year</span>',
+     "news-cmit-certificate", "news/cmit-outstanding-member-certificate.webp", "Certificate of Outstanding Member from CMIT, VinUniversity, presented to Vuong Dinh Trung"),
+    ("Oct 2026", '<a href="https://mp.weixin.qq.com/s/EpFu_jx-Ac0hmXq3cx1Igg"><b>Controllable-Microcrack MXene Bionic Electronic Skin: High-Fidelity Pulse Acquisition for Early Warning of Vascular Health</b></a><span class="sub"><i>Advanced Fiber Materials</i> official WeChat account (in Chinese) &middot; on our skin-inspired electronic skin with controllable microcracks for high-fidelity pulse-wave monitoring</span>',
+     "news-afm-wechat", "https://mp.weixin.qq.com/s/EpFu_jx-Ac0hmXq3cx1Igg", "Advanced Fiber Materials WeChat article on the electronic-skin paper"),
+    ("Sep 2026", '<a href="https://cmit.vinuni.edu.vn/%f0%9f%8c%9f-paper-published-in-advanced-fiber-materials-springer-nature-%f0%9f%8c%9f/"><b>Paper published in <i>Advanced Fiber Materials</i> (Springer Nature)</b></a><span class="sub">CMIT, VinUniversity &middot; on our skin-inspired electronic skin with controllable microcracks for high-fidelity pulse-wave monitoring</span>',
+     "news-afm-paper", "https://link.springer.com/article/10.1007/s42765-026-00763-6", "The electronic-skin paper on Springer Nature Link"),
+    ("Sep 2026", '<a href="https://www.youtube.com/watch?v=8tj56NpUAaE"><b>VTV2 S-Tech #74: Multifunctional Fibers with Thermal Drawing Process</b></a><span class="sub">VTV2 television feature (in Vietnamese) &middot; YouTube</span>',
+     "news-vtv2", "https://www.youtube.com/watch?v=8tj56NpUAaE", "VTV2 S-Tech programme title card"),
+    ("Aug 2026", '<a href="https://laidlawscholars.network/posts/i-flew-across-the-world-to-sit-in-silence"><b>I flew across the world to sit in silence</b></a><span class="sub">Laidlaw Scholars Network &middot; a Cornell University student reflects on a research internship in our lab at VinUniversity</span>',
+     "news-laidlaw", "https://laidlawscholars.network/posts/i-flew-across-the-world-to-sit-in-silence", "The post on the Laidlaw Scholars Network"),
+    ("Jun 2026", '<a href="https://vinuni.edu.vn/icmit-2026-over-100-leading-materials-scientists-convene-at-vinuniversity/"><b>ICMIT 2026: Over 100 leading materials scientists convene at VinUniversity</b></a><span class="sub">VinUniversity News &middot; the conference I helped organize and where I chaired the Biomaterials &amp; Nanotechnology session</span>',
+     "news-icmit", "https://vinuni.edu.vn/icmit-2026-over-100-leading-materials-scientists-convene-at-vinuniversity/", "VinUniversity news article on ICMIT 2026"),
+    ("Jun 2026", '<a href="https://vinuni.edu.vn/breakthrough-research-from-vinuniversity-featured-in-the-worlds-top-materials-science-journal-advanced-materials/"><b>Breakthrough research from VinUniversity featured in the world&rsquo;s top materials science journal <i>Advanced Materials</i></b></a><span class="sub">VinUniversity News &middot; on our review of smart fibers for AI-integrated textiles</span>',
+     "news-adma-paper", "https://doi.org/10.1002/adma.73574", "The Advanced Materials review on Wiley Online Library"),
+    ("Jun 2026", '<a href="https://mp.weixin.qq.com/s/oa70RSlYFu8sTNNaiLd0HA"><b>Weaving Intelligence: Thermally Drawn Multimaterial Fibers Toward AI-Enabled Smart Textiles</b></a><span class="sub">Frontiers in Computational Chemistry (<span lang="zh">计算化学前沿</span>) WeChat account (in Chinese) &middot; on our <i>Advanced Materials</i> review of thermally drawn multimaterial fibers for AI-enabled smart textiles</span>',
+     "news-adma-wechat", "https://mp.weixin.qq.com/s/oa70RSlYFu8sTNNaiLd0HA", "WeChat article showing the Advanced Materials review"),
 ])}
 """
 

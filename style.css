@@ -296,3 +296,15 @@ footer{font-size:13.5px}
   .row.news .nimg{grid-column:2;margin-top:6px}
   .nimg img{width:100%;max-width:320px}
 }
+
+/* ---------- company page ---------- */
+.cointro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:start}
+.shot{display:block;line-height:0;border-radius:8px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.08);transition:box-shadow .15s}
+.shot:hover img,.shot:focus-visible img{box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.stats.four{grid-template-columns:repeat(4,1fr);margin-top:22px}
+@media (max-width:760px){
+  .cointro{grid-template-columns:minmax(0,1fr);gap:8px}
+  .shot{max-width:460px}
+}
+@media (max-width:600px){.stats.four{grid-template-columns:repeat(2,1fr)}}

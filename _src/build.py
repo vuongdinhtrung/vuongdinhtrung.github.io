@@ -12,7 +12,8 @@ if AUTO.get("checked"):
     UPDATED = datetime.datetime.strptime(AUTO["checked"], "%Y-%m").strftime("%B %Y")
 
 NAV = [("index.html", "about"), ("team.html", "team"), ("publications.html", "publications"),
-       ("outreach.html", "outreach"), ("news.html", "news"), ("contact.html", "contact")]
+       ("outreach.html", "outreach"), ("news.html", "news"), ("company.html", "company"),
+       ("contact.html", "contact")]
 
 EMAIL = "trung.vd2@vinuni.edu.vn"
 LINKS = {
@@ -328,7 +329,8 @@ def person(initials, name, aff, meta, tags, cls="", photo=None, hon="", title=""
 team = f"""
 <h1>Team</h1>
 <p class="lead">I do not run a lab yet. Below are the colleagues I work with most closely, with whom I have grown shared
-ideas into research with real impact, followed by my collaborators.</p>
+ideas into research with real impact, followed by my collaborators and co-authors: the people I have carried out projects
+or published papers with, grouped by country.</p>
 
 <h2>Close colleagues</h2>
 <div class="people">
@@ -347,7 +349,7 @@ ideas into research with real impact, followed by my collaborators.</p>
 {person("VN", "Van Nhat Nguyen", "Department of Materials Science and Engineering, National Tsing Hua University, Taiwan",
         "", [], "alt", hon="Mr.")}
 {person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Key Laboratory of Advanced Textile Materials and Manufacturing Technology (Ministry of Education), and Shengzhou Innovation Research Institute, Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
-        "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", ["Upcoming project: advanced composite materials"], hon="Dr.", title="Lecturer")}
+        "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", [], hon="Dr.", title="Lecturer")}
 </div>
 
 @@COLLAB@@
@@ -361,23 +363,31 @@ FLAGS = {
  "jp": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff" stroke="#ccc"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
  "cn": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><polygon points="6,3 7.2,6.6 11,6.6 7.9,8.8 9.1,12.4 6,10.2 2.9,12.4 4.1,8.8 1,6.6 4.8,6.6" fill="#ffde00"/></svg>',
  "sg": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.2" fill="#fff"/><circle cx="8.2" cy="5" r="3" fill="#ef3340"/></svg>',
+ "nl": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ae1c28"/><rect y="13.33" width="30" height="6.67" fill="#21468b"/></svg>',
+ "ch": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da291c"/><path d="M15,4.5V15.5M9.5,10H20.5" stroke="#fff" stroke-width="3.6"/></svg>',
+ "gb": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#c8102e" stroke-width="1.6"/><path d="M15,0V20M0,10H30" stroke="#fff" stroke-width="6.6"/><path d="M15,0V20M0,10H30" stroke="#c8102e" stroke-width="4"/></svg>',
+ "us": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0,2.31H30M0,5.38H30M0,8.46H30M0,11.54H30M0,14.62H30M0,17.69H30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3c3b6e"/><path d="M2,2.2H10.5M3.4,4.3H9.1M2,6.4H10.5M3.4,8.5H9.1" stroke="#fff" stroke-width=".9" stroke-dasharray=".9 1.93" stroke-linecap="round"/></svg>',
 }
 
 def collab(initials, name, aff, tags, cls="", title="", roles="", hon=None):
+    """One card of the list below, as (tier, html): tier 0 for anyone holding a professorship, 1 for everyone else.
+    hon=None picks Prof. for associate and full professors and Dr. otherwise; pass hon="" when the title is not known."""
     head = f'<b class="ttl">{title}</b><br>' if title else ""
     if hon is None:
-        hon = "Prof." if "Professor" in title else "Dr."
-    return person(initials, name, head + aff, roles, tags, cls, hon=hon)
+        hon = "Prof." if "Professor" in title and "Assistant" not in title else "Dr."
+    tier = 0 if hon == "Prof." or "Professor" in title else 1
+    return tier, person(initials, name, head + aff, roles, tags, cls, hon=hon)
 
 def joint(n, kind="paper"):
     return f"{n} joint {kind}{'s' if n > 1 else ''}"
 
 def country(code, label, cards):
+    cards = [card for _, card in sorted(cards, key=lambda c: c[0])]   # professors first, then the order written below
     return f'<h3 class="country">{FLAGS[code]} {label}</h3>\n<div class="people">\n' + "\n".join(cards) + "\n</div>"
 
 BUCT = "College of Mechanical and Electrical Engineering, Beijing University of Chemical Technology"
 BUCT_SKL = "College of Mechanical and Electrical Engineering and State Key Laboratory of Organic-Inorganic Composites, Beijing University of Chemical Technology"
-collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join([
+collaborators = '\n<h2 id="collaborators">Collaborators and co-authors</h2>\n\n' + "\n\n".join([
     country("vn", "Vietnam", [
         collab("TN", "Tung Nguyen-Dang", "College of Engineering and Computer Science, VinUniversity",
                ["Postdoctoral supervisor", joint(3)], "warm", title="Assistant Professor", hon="Dr.",
@@ -385,6 +395,22 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
         collab("TD", "Ta Van Duong", "Department of Optical Devices, Faculty of Weapons, Le Quy Don Technical University (Military Technical Academy), Hanoi",
                ["Lab-on-Fiber project, VINIF"], "warm", title="Associate Professor",
                roles="Senior Lieutenant Colonel, Vietnam People&rsquo;s Army."),
+        collab("NT", "Ngo Trinh Tung", "Department of Polymer Materials Technology, Institute of Chemistry, Vietnam Academy of Science and Technology, Hanoi",
+               [joint(1)], "warm", title="Associate Professor"),
+        collab("XN", "Xuan Viet Nguyen", "Department of Physical Chemistry, Faculty of Chemistry, VNU University of Science, Hanoi",
+               [joint(1)], "warm", title="Associate Professor"),
+        collab("PL", "Phuoc-Anh Le", "College of Engineering and Computer Science, VinUniversity &middot; formerly Institute of Chemistry, Vietnam Academy of Science and Technology; National Yang Ming Chiao Tung University, Taiwan; and Shinshu University, Japan",
+               [joint(8)], "warm", title="Assistant Professor"),
+        collab("TP", "Thi Viet Bac Phung", "Center for Environmental Intelligence and College of Engineering and Computer Science, VinUniversity",
+               [joint(3)], "warm", title="Assistant Professor"),
+        collab("PN", "Phi Long Nguyen", "Center for Environmental Intelligence, VinUniversity &middot; Hanoi University of Industry",
+               [joint(1)], "warm", title="Research Fellow"),
+        collab("HN", "Hieu Nguyen-Duc", "Center for Materials Innovation and Technology, VinUniversity",
+               [joint(2)], "warm", hon=""),
+        collab("PB", "Phuong-Thi Bui", "Center for Environmental Intelligence, VinUniversity",
+               [joint(1)], "warm", hon=""),
+        collab("VQ", "Vi Nguyen Quynh", "Center for Materials Innovation and Technology, VinUniversity",
+               [joint(1)], "warm", hon=""),
     ]),
     country("jp", "Japan", [
         collab("TN", "Toshiaki Natsuki", "Shinshu University",
@@ -428,6 +454,28 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
                [joint(1)], "alt", title="Lecturer"),
         collab("YW", "Yiwen Wang", "College of Textile and Clothing, Xinjiang University &middot; Fujian Key Laboratory of Novel Functional Textile Fibers and Materials, Minjiang University",
                [joint(1)], "alt", title="Lecturer"),
+        collab("CW", "Chengwu Weng", "Comprehensive Technology Service Center of Quanzhou Customs, Quanzhou",
+               [joint(1)], "alt", hon=""),
+    ]),
+    country("nl", "Netherlands", [
+        collab("BC", "Baris Caglar", "Department of Aerospace Structures and Materials, Faculty of Aerospace Engineering, Delft University of Technology",
+               [joint(1)], "warm", title="Assistant Professor"),
+    ]),
+    country("sg", "Singapore", [
+        collab("LW", "Lei Wei", "School of Electrical and Electronic Engineering, Nanyang Technological University",
+               [joint(1)], hon="Prof."),
+    ]),
+    country("ch", "Switzerland", [
+        collab("FS", "Fabien Sorin", "Institute of Materials, &Eacute;cole Polytechnique F&eacute;d&eacute;rale de Lausanne (EPFL)",
+               [joint(1)], "alt", title="Associate Professor"),
+    ]),
+    country("gb", "United Kingdom", [
+        collab("JY", "Jiaxiang Yi", "Department of Engineering Science, University of Oxford &middot; formerly Delft University of Technology, the Netherlands",
+               [joint(1)], title="Postdoctoral Researcher"),
+    ]),
+    country("us", "United States", [
+        collab("CD", "Chaoqun Dong", "Department of Mechanical Engineering, Columbia University, New York",
+               [joint(1)], "alt", title="Assistant Professor"),
     ]),
 ]) + "\n"
 team = team.replace("@@COLLAB@@", collaborators)
@@ -683,13 +731,93 @@ You may contact them directly by email or reach out to me first.</p>
   src="https://www.google.com/maps?q=VinUniversity,+Gia+Lam,+Hanoi&output=embed"></iframe>
 """
 
+# =====================================================================
+# COMPANY (facts from https://eyhcnc.com/)
+# =====================================================================
+EYH = LINKS["eyh"]
+company = f"""
+<h1>Company</h1>
+<p class="lead">Alongside my research, I am an investor in EYH Industrial, a precision CNC machining company in
+Ho Chi Minh City, and serve as its Technical Advisor.</p>
+
+<h2>EYH Industrial</h2>
+<div class="cointro">
+<div>
+<p><b><a href="{EYH}">EYH Industrial Joint Stock Company</a></b> (<span lang="vi">C&ocirc;ng ty CP C&ocirc;ng nghi&#7879;p EYH</span>)
+is a build-to-print machining workshop: customers send a drawing, and EYH mills and turns the parts to it.
+An order can be a single piece or a batch of a few hundred, with no design fee and no minimum quantity.</p>
+<p>Each batch is delivered with the measured dimensions of its critical features, and for customers abroad EYH takes care of
+the import and export procedure from start to finish.</p>
+</div>
+<a class="shot" href="{EYH}"><img src="eyh-website.webp" width="1230" height="687" alt="Home page of the EYH Industrial website"></a>
+</div>
+<section class="stats four">
+  <div class="stat"><span class="n">4-axis</span><span class="l">Fanuc-controlled CNC machining centres</span></div>
+  <div class="stat"><span class="n">200 m&sup2;</span><span class="l">workshop in Ho Chi Minh City</span></div>
+  <div class="stat"><span class="n">24 h</span><span class="l">target response to a quotation request</span></div>
+  <div class="stat"><span class="n">30+</span><span class="l">years of combined experience in the management team</span></div>
+</section>
+
+<h2>My role</h2>
+<p>I invest in EYH Industrial and work with its team as <b>Technical Advisor</b>. I advise on materials, heat treatment,
+cutting strategy and quality standards, drawing on my doctorate in engineering and my hands-on fabrication experience in Japan.</p>
+<p>I can also be the technical bridge for research groups and companies that need custom parts, jigs or fixtures:
+<a href="contact.html">contact me</a> first, or send your drawing to EYH directly.</p>
+
+<h2>What EYH makes</h2>
+<div class="grid2">
+  <div class="card"><h4>Machined components</h4><p>Parts milled and turned from the customer&rsquo;s 2D or 3D drawing, one-off or in repeat batches.</p></div>
+  <div class="card"><h4>Jigs, fixtures and gauges</h4><p>Workholding and inspection fixtures made for the customer&rsquo;s own production line.</p></div>
+  <div class="card"><h4>Prototypes and low-volume production</h4><p>The first article and the later batches run on one program and one fixture, so repeat orders stay consistent.</p></div>
+  <div class="card"><h4>Replacement and obsolete parts</h4><p>Parts that are hard to source, rebuilt from a sample, a worn original or a dimensioned sketch.</p></div>
+</div>
+
+<h2>Materials and finishing</h2>
+{rows([
+    ("Aluminium alloys", "6061, 6063, 6082, 7075 and other common grades"),
+    ("Engineering plastics", "POM, PA, PE, ABS, PEEK, PVC and equivalent grades, machined rather than moulded"),
+    ("Carbon steel", "Non-hardened grades such as SS400, S20C, C40, C45 and S45C"),
+    ("Surface finishing", "Anodizing and hard anodizing, zinc and nickel plating, black oxide, passivation and chemical conversion coating, done by qualified partners and inspected by EYH when the parts come back"),
+    ("Not offered", "Hardened steel and other high-hardness materials"),
+])}
+
+<h2>How an order runs</h2>
+<ol class="svc">
+  <li><b>Enquiry.</b> The customer sends the drawing, quantity and material. STEP, IGES, X_T, DWG, DXF and PDF files with tolerances are accepted, and all files stay confidential.</li>
+  <li><b>Review and quotation.</b> EYH checks that the part can be made, confirms material, tolerances and finish, and quotes the unit price, lead time and payment terms.</li>
+  <li><b>Order confirmation.</b> The purchase order, material and delivery date are fixed.</li>
+  <li><b>Programming and setup.</b> CAM programming and fixture design, then a first part that is measured and approved before the batch runs.</li>
+  <li><b>Machining and inspection.</b> The batch is produced with dimensional checks during machining and before packing, recorded for each batch.</li>
+  <li><b>Delivery and documentation.</b> The parts are shipped together with their inspection report.</li>
+</ol>
+
+<h2>Commitments to customers</h2>
+<ul class="svc">
+  <li><b>Parts that match the drawing.</b> Parts that fall outside the drawing are remade or refunded in full, and the material comes with documents that trace its origin.</li>
+  <li><b>A delivery date that does not move.</b> If a delay becomes possible, the customer is told within 24 hours, together with a recovery plan.</li>
+  <li><b>Confidential drawings.</b> A customer&rsquo;s part is never made for anyone else, nothing is shown publicly without written agreement, and technical files are deleted or returned on request.</li>
+</ul>
+
+<h2>Contact EYH</h2>
+{rows([
+    ("Website", f'<a href="{EYH}">eyhcnc.com</a>'),
+    ("Quotation", f'<a href="{EYH}rfq">Request a quote</a>'),
+    ("Email", '<a href="mailto:info@eyhcnc.com">info@eyhcnc.com</a>'),
+    ("Phone", '<a href="tel:+84985494000">+84 985 494 000</a>'),
+    ("Hours", "Monday to Saturday, 08:00&ndash;17:00 (GMT+7)"),
+    ("Address", "2/3C Phan Van Hon Street, Hamlet 2, Ba Diem Commune, Ho Chi Minh City, Vietnam"),
+])}
+"""
+
 PAGES = [
     ("index.html", "Vuong Dinh Trung", about,
      "Vuong Dinh Trung, postdoctoral research fellow and lab instructor at VinUniversity: smart fibers, wearable sensors and AI-enabled textiles."),
-    ("team.html", "Team · Vuong Dinh Trung", team, "Close colleagues and collaborators of Vuong Dinh Trung."),
+    ("team.html", "Team · Vuong Dinh Trung", team, "Close colleagues, collaborators and co-authors of Vuong Dinh Trung."),
     ("publications.html", "Publications · Vuong Dinh Trung", publications, "Publications, patents and presentations of Vuong Dinh Trung."),
     ("outreach.html", "Outreach · Vuong Dinh Trung", outreach, "Editorial work, peer review, service and outreach of Vuong Dinh Trung."),
     ("news.html", "News · Vuong Dinh Trung", news, "Media coverage of Vuong Dinh Trung's research."),
+    ("company.html", "Company · Vuong Dinh Trung", company,
+     "EYH Industrial, the precision CNC machining company in Ho Chi Minh City that Vuong Dinh Trung invests in and advises."),
     ("contact.html", "Contact · Vuong Dinh Trung", contact, "How to contact Vuong Dinh Trung."),
 ]
 for fname, title, body, desc in PAGES:

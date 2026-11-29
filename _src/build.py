@@ -376,12 +376,13 @@ def country(code, label, cards):
     return f'<h3 class="country">{FLAGS[code]} {label}</h3>\n<div class="people">\n' + "\n".join(cards) + "\n</div>"
 
 BUCT = "College of Mechanical and Electrical Engineering, Beijing University of Chemical Technology"
+BUCT_SKL = "College of Mechanical and Electrical Engineering and State Key Laboratory of Organic-Inorganic Composites, Beijing University of Chemical Technology"
 collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join([
     country("vn", "Vietnam", [
         collab("TN", "Tung Nguyen-Dang", "College of Engineering and Computer Science, VinUniversity",
                ["Postdoctoral supervisor", joint(3)], "warm", title="Assistant Professor", hon="Dr.",
                roles="Director of Career and Industry Relations; Head of IntOr Lab."),
-        collab("TD", "Ta Van Duong", "Department of Optical Equipment, Faculty of Weapons, Le Quy Don Technical University (Military Technical Academy), Hanoi",
+        collab("TD", "Ta Van Duong", "Department of Optical Devices, Faculty of Weapons, Le Quy Don Technical University (Military Technical Academy), Hanoi",
                ["Lab-on-Fiber project, VINIF"], "warm", title="Associate Professor",
                roles="Senior Lieutenant Colonel, Vietnam People&rsquo;s Army."),
     ]),
@@ -401,10 +402,10 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
         collab("WY", "Weimin Yang", BUCT,
                [joint(8)], "alt", title="Distinguished Professor",
                roles="Dean of the College of Mechanical and Electrical Engineering; Chair of the Expert Committee of the China Plastics Processing Industry Association; Chair of the Injection Molding Division of the Society of Plastics Engineers; Deputy Director of the National Engineering Laboratory for Tire Design and Manufacturing."),
-        collab("JT", "Jing Tan", BUCT,
+        collab("JT", "Jing Tan", BUCT_SKL,
                [joint(8)], "alt", hon="Prof.",
                roles="Secretary of the Mechanical Engineering and Automation Party Branch."),
-        collab("HL", "Haoyi Li", BUCT,
+        collab("HL", "Haoyi Li", BUCT_SKL,
                [joint(3)], "alt", title="Associate Professor",
                roles="Deputy Director of the Department of Mechanical Engineering."),
         collab("XL", "Xiangyang Liu", "Xiamen University &middot; Quanzhou Normal University",
@@ -419,13 +420,13 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
                [joint(3)], "alt", title="Associate Professor"),
         collab("SC", "Si Chen", "Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt", title="Lecturer"),
-        collab("FL", "Fang Li", "Zhongyuan University of Technology, Zhengzhou &middot; formerly Shinshu University, Japan",
+        collab("FL", "Fang Li", "International Joint Laboratory of New Textile Materials and Textiles of Henan Province, Zhongyuan University of Technology, Zhengzhou &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt", title="Lecturer"),
         collab("KC", "Kun Chen", "Zhejiang Sci-Tech University, Hangzhou",
                [joint(1)], "alt", title="Lecturer"),
         collab("XS", "Xiuping Su", "College of Textile, Apparel and Art Design, Shaoxing Institute of Technology",
                [joint(1)], "alt", title="Lecturer"),
-        collab("YW", "Yiwen Wang", "College of Textile and Clothing, Xinjiang University",
+        collab("YW", "Yiwen Wang", "College of Textile and Clothing, Xinjiang University &middot; Fujian Key Laboratory of Novel Functional Textile Fibers and Materials, Minjiang University",
                [joint(1)], "alt", title="Lecturer"),
     ]),
 ]) + "\n"

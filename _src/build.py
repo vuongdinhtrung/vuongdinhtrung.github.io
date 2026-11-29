@@ -335,7 +335,7 @@ ideas into research with real impact, followed by my collaborators.</p>
 {person("WZ", "Weili Zhao", "State Key Laboratory of Bio-based Fiber Materials, Zhejiang Sci-Tech University, China &middot; formerly Shinshu University, Japan",
         "Textile pressure and strain sensors, electronic skin, pulse-wave monitoring.", ["14 joint papers"], photo="weili-zhao.jpg", hon="Dr.", title="Lecturer")}
 {person("TL", "Tien Nu Hoang Lo", "Center for Materials Innovation and Technology and College of Engineering and Computer Science, VinUniversity, Vietnam",
-        "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm", hon="Dr.", title="Lecturer")}
+        "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm", hon="Dr.", title="Researcher")}
 {person("NN", "Nguyen Thi Phuong Nhung", "Petroleum Engineering Department, Petroleum Faculty, PetroVietnam University, Vietnam",
         "Surface chemistry, lab-on-chip, micro/nanostructured superhydrophobic and superomniphobic surfaces.", [], hon="Dr.", title="Lecturer")}
 {person("YS", "Yanyan Sun", "School of Textile and Garment, Anhui Polytechnic University, China &middot; formerly Shinshu University, Japan",
@@ -363,9 +363,11 @@ FLAGS = {
  "sg": '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.2" fill="#fff"/><circle cx="8.2" cy="5" r="3" fill="#ef3340"/></svg>',
 }
 
-def collab(initials, name, aff, tags, cls="", title="", roles=""):
+def collab(initials, name, aff, tags, cls="", title="", roles="", hon=None):
     head = f'<b class="ttl">{title}</b><br>' if title else ""
-    return person(initials, name, head + aff, roles, tags, cls)
+    if hon is None:
+        hon = "Prof." if "Professor" in title else "Dr."
+    return person(initials, name, head + aff, roles, tags, cls, hon=hon)
 
 def joint(n, kind="paper"):
     return f"{n} joint {kind}{'s' if n > 1 else ''}"

@@ -747,8 +747,15 @@ the import and export procedure from start to finish.</p>
 </section>
 
 <h2>My role</h2>
-<p>I invest in EYH Industrial and work with its team as <b>Technical Advisor</b>. I advise on materials, heat treatment,
-cutting strategy and quality standards, drawing on my doctorate in engineering and my hands-on fabrication experience in Japan.</p>
+<p>I am the <b>Technical Advisor</b> of EYH Industrial. I work with the team along the whole path from an idea to a finished part:</p>
+<ul class="svc">
+  <li><b>Design:</b> mechanical design of parts, jigs and fixtures, and design for manufacturing, so that a drawing can be machined reliably and at a sensible cost</li>
+  <li><b>CNC machining:</b> machining strategy, setups and workholding, tool paths and cutting parameters</li>
+  <li><b>Materials and finishing:</b> choice of material, heat treatment and surface finishing for each application</li>
+  <li><b>Quality:</b> tolerances, inspection plans and quality standards</li>
+  <li><b>AI and optimization:</b> using data and AI to optimize machining processes and the production system as a whole, from quotation and scheduling to process parameters and quality control</li>
+</ul>
+<p>This advice draws on my doctorate in engineering, my hands-on fabrication experience in Japan and my research in AI.</p>
 <p>I can also be the technical bridge for research groups and companies that need custom parts, jigs or fixtures:
 <a href="contact.html">contact me</a> first, or send your drawing to EYH directly.</p>
 
@@ -805,7 +812,7 @@ PAGES = [
     ("outreach.html", "Outreach · Vuong Dinh Trung", outreach, "Editorial work, peer review, service and outreach of Vuong Dinh Trung."),
     ("news.html", "News · Vuong Dinh Trung", news, "Media coverage of Vuong Dinh Trung's research."),
     ("company.html", "EYH Industrial · Vuong Dinh Trung", company,
-     "EYH Industrial, the precision CNC machining company in Ho Chi Minh City that Vuong Dinh Trung invests in and advises."),
+     "EYH Industrial, the precision CNC machining company in Ho Chi Minh City where Vuong Dinh Trung is Technical Advisor."),
     ("contact.html", "Contact · Vuong Dinh Trung", contact, "How to contact Vuong Dinh Trung."),
 ]
 for fname, title, body, desc in PAGES:

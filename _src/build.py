@@ -371,10 +371,10 @@ FLAGS = {
 
 def collab(initials, name, aff, tags, cls="", title="", roles="", hon=None):
     """One card of the list below, as (tier, html): tier 0 for anyone holding a professorship, 1 for everyone else.
-    hon=None picks Prof. for associate and full professors and Dr. otherwise; pass hon="" when the title is not known."""
+    hon=None picks Prof. for any professorship (assistant, associate or full) and Dr. otherwise; pass hon="" when the title is not known."""
     head = f'<b class="ttl">{title}</b><br>' if title else ""
     if hon is None:
-        hon = "Prof." if "Professor" in title and "Assistant" not in title else "Dr."
+        hon = "Prof." if "Professor" in title else "Dr."
     tier = 0 if hon == "Prof." or "Professor" in title else 1
     return tier, person(initials, name, head + aff, roles, tags, cls, hon=hon)
 
@@ -396,7 +396,8 @@ collaborators = '\n<h2 id="collaborators">Collaborators and co-authors</h2>\n\n'
                ["Lab-on-Fiber project, VINIF"], "warm", title="Associate Professor",
                roles="Senior Lieutenant Colonel, Vietnam People&rsquo;s Army."),
         collab("NT", "Ngo Trinh Tung", "Department of Polymer Materials Technology, Institute of Chemistry, Vietnam Academy of Science and Technology, Hanoi",
-               [joint(1)], "warm", title="Associate Professor"),
+               [joint(1)], "warm", title="Associate Professor",
+               roles="Head of the Department of Polymer Materials Technology; Member of the Scientific Council of the Institute of Chemistry (2025&ndash;2028)."),
         collab("XN", "Xuan Viet Nguyen", "Department of Physical Chemistry, Faculty of Chemistry, VNU University of Science, Hanoi",
                [joint(1)], "warm", title="Associate Professor"),
     ]),
@@ -446,24 +447,27 @@ collaborators = '\n<h2 id="collaborators">Collaborators and co-authors</h2>\n\n'
                [joint(1)], "alt", hon=""),
     ]),
     country("nl", "Netherlands", [
-        collab("BC", "Baris Caglar", "Department of Aerospace Structures and Materials, Faculty of Aerospace Engineering, Delft University of Technology",
+        collab("BC", "Baris Caglar", "Aerospace Manufacturing Technologies, Department of Aerospace Structures and Materials, Faculty of Aerospace Engineering, Delft University of Technology",
                [joint(1)], "warm", title="Assistant Professor"),
     ]),
     country("sg", "Singapore", [
         collab("LW", "Lei Wei", "School of Electrical and Electronic Engineering, Nanyang Technological University",
-               [joint(1)], hon="Prof."),
+               [joint(1)], title="Provost&rsquo;s Chair in Electronics", hon="Prof.",
+               roles="Associate Chair (Research), School of Electrical and Electronic Engineering; Director, Centre for Optical Fibre Technology (COFT)."),
     ]),
     country("ch", "Switzerland", [
         collab("FS", "Fabien Sorin", "Institute of Materials, &Eacute;cole Polytechnique F&eacute;d&eacute;rale de Lausanne (EPFL)",
-               [joint(1)], "alt", title="Associate Professor"),
+               [joint(1)], "alt", title="Associate Professor",
+               roles="Head of the Laboratory of Photonic Materials and Fibre Devices (FIMAP)."),
     ]),
     country("gb", "United Kingdom", [
-        collab("JY", "Jiaxiang Yi", "Department of Engineering Science, University of Oxford &middot; formerly Delft University of Technology, the Netherlands",
-               [joint(1)], title="Postdoctoral Researcher"),
+        collab("JY", "Jiaxiang Yi", "Solid Mechanics and Materials Engineering Group, Department of Engineering Science, University of Oxford &middot; formerly Delft University of Technology, the Netherlands",
+               [joint(1)], title="Postdoctoral Research Assistant"),
     ]),
     country("us", "United States", [
         collab("CD", "Chaoqun Dong", "Department of Mechanical Engineering, Columbia University, New York",
-               [joint(1)], "alt", title="Assistant Professor"),
+               [joint(1)], "alt", title="Assistant Professor",
+               roles="Principal Investigator of the Dong Lab."),
     ]),
 ]) + "\n"
 team = team.replace("@@COLLAB@@", collaborators)

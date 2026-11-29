@@ -12,7 +12,7 @@ if AUTO.get("checked"):
     UPDATED = datetime.datetime.strptime(AUTO["checked"], "%Y-%m").strftime("%B %Y")
 
 NAV = [("index.html", "about"), ("team.html", "team"), ("publications.html", "publications"),
-       ("outreach.html", "outreach"), ("news.html", "news"), ("company.html", "EYH Industrial"),
+       ("outreach.html", "outreach"), ("company.html", "EYH Industrial"), ("news.html", "news"),
        ("contact.html", "contact")]
 
 EMAIL = "trung.vd2@vinuni.edu.vn"

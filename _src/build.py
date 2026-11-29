@@ -12,7 +12,7 @@ if AUTO.get("checked"):
     UPDATED = datetime.datetime.strptime(AUTO["checked"], "%Y-%m").strftime("%B %Y")
 
 NAV = [("index.html", "about"), ("team.html", "team"), ("publications.html", "publications"),
-       ("outreach.html", "outreach"), ("news.html", "news"), ("company.html", "company"),
+       ("outreach.html", "outreach"), ("news.html", "news"), ("company.html", "EYH Industrial"),
        ("contact.html", "contact")]
 
 EMAIL = "trung.vd2@vinuni.edu.vn"
@@ -399,18 +399,6 @@ collaborators = '\n<h2 id="collaborators">Collaborators and co-authors</h2>\n\n'
                [joint(1)], "warm", title="Associate Professor"),
         collab("XN", "Xuan Viet Nguyen", "Department of Physical Chemistry, Faculty of Chemistry, VNU University of Science, Hanoi",
                [joint(1)], "warm", title="Associate Professor"),
-        collab("PL", "Phuoc-Anh Le", "College of Engineering and Computer Science, VinUniversity &middot; formerly Institute of Chemistry, Vietnam Academy of Science and Technology; National Yang Ming Chiao Tung University, Taiwan; and Shinshu University, Japan",
-               [joint(8)], "warm", title="Assistant Professor"),
-        collab("TP", "Thi Viet Bac Phung", "Center for Environmental Intelligence and College of Engineering and Computer Science, VinUniversity",
-               [joint(3)], "warm", title="Assistant Professor"),
-        collab("PN", "Phi Long Nguyen", "Center for Environmental Intelligence, VinUniversity &middot; Hanoi University of Industry",
-               [joint(1)], "warm", title="Research Fellow"),
-        collab("HN", "Hieu Nguyen-Duc", "Center for Materials Innovation and Technology, VinUniversity",
-               [joint(2)], "warm", hon=""),
-        collab("PB", "Phuong-Thi Bui", "Center for Environmental Intelligence, VinUniversity",
-               [joint(1)], "warm", hon=""),
-        collab("VQ", "Vi Nguyen Quynh", "Center for Materials Innovation and Technology, VinUniversity",
-               [joint(1)], "warm", hon=""),
     ]),
     country("jp", "Japan", [
         collab("TN", "Toshiaki Natsuki", "Shinshu University",
@@ -736,11 +724,7 @@ You may contact them directly by email or reach out to me first.</p>
 # =====================================================================
 EYH = LINKS["eyh"]
 company = f"""
-<h1>Company</h1>
-<p class="lead">Alongside my research, I am an investor in EYH Industrial, a precision CNC machining company in
-Ho Chi Minh City, and serve as its Technical Advisor.</p>
-
-<h2>EYH Industrial</h2>
+<h1>EYH Industrial</h1>
 <div class="cointro">
 <div>
 <p><b><a href="{EYH}">EYH Industrial Joint Stock Company</a></b> (<span lang="vi">C&ocirc;ng ty CP C&ocirc;ng nghi&#7879;p EYH</span>)
@@ -816,7 +800,7 @@ PAGES = [
     ("publications.html", "Publications · Vuong Dinh Trung", publications, "Publications, patents and presentations of Vuong Dinh Trung."),
     ("outreach.html", "Outreach · Vuong Dinh Trung", outreach, "Editorial work, peer review, service and outreach of Vuong Dinh Trung."),
     ("news.html", "News · Vuong Dinh Trung", news, "Media coverage of Vuong Dinh Trung's research."),
-    ("company.html", "Company · Vuong Dinh Trung", company,
+    ("company.html", "EYH Industrial · Vuong Dinh Trung", company,
      "EYH Industrial, the precision CNC machining company in Ho Chi Minh City that Vuong Dinh Trung invests in and advises."),
     ("contact.html", "Contact · Vuong Dinh Trung", contact, "How to contact Vuong Dinh Trung."),
 ]

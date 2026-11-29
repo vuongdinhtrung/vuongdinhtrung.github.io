@@ -309,16 +309,18 @@ service and editorial work on the <a href="outreach.html">outreach</a> page.</p>
 # =====================================================================
 # TEAM
 # =====================================================================
-def person(initials, name, aff, meta, tags, cls="", photo=None):
+def person(initials, name, aff, meta, tags, cls="", photo=None, hon="", title=""):
     t = "".join(f'<span class="tag">{x}</span>' for x in tags)
     m = f'\n      <p class="meta">{meta}</p>' if meta else ""
     av = (f'<img class="avatar" src="{photo}" alt="{name}">' if photo
           else f'<div class="avatar {cls}">{initials}</div>')
+    shown = f"{hon} {name}" if hon else name
+    head = f'<b class="ttl">{title}</b><br>' if title else ""
     return f"""  <div class="person">
     {av}
     <div>
-      <h4>{name}</h4>
-      <div class="aff">{aff}</div>
+      <h4>{shown}</h4>
+      <div class="aff">{head}{aff}</div>
       <div>{t}</div>{m}
     </div>
   </div>"""
@@ -331,21 +333,21 @@ ideas into research with real impact, followed by my collaborators.</p>
 <h2>Close colleagues</h2>
 <div class="people">
 {person("WZ", "Weili Zhao", "State Key Laboratory of Bio-based Fiber Materials, Zhejiang Sci-Tech University, China &middot; formerly Shinshu University, Japan",
-        "Textile pressure and strain sensors, electronic skin, pulse-wave monitoring.", ["14 joint papers"], photo="weili-zhao.jpg")}
+        "Textile pressure and strain sensors, electronic skin, pulse-wave monitoring.", ["14 joint papers"], photo="weili-zhao.jpg", hon="Dr.", title="Lecturer")}
 {person("TL", "Tien Nu Hoang Lo", "Center for Materials Innovation and Technology and College of Engineering and Computer Science, VinUniversity, Vietnam",
-        "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm")}
+        "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm", hon="Dr.", title="Lecturer")}
 {person("NN", "Nguyen Thi Phuong Nhung", "Petroleum Engineering Department, Petroleum Faculty, PetroVietnam University, Vietnam",
-        "Surface chemistry, lab-on-chip, micro/nanostructured superhydrophobic and superomniphobic surfaces.", [])}
+        "Surface chemistry, lab-on-chip, micro/nanostructured superhydrophobic and superomniphobic surfaces.", [], hon="Dr.", title="Lecturer")}
 {person("YS", "Yanyan Sun", "School of Textile and Garment, Anhui Polytechnic University, China &middot; formerly Shinshu University, Japan",
-        "Textile and sewn strain sensors.", ["4 joint papers"], "alt")}
+        "Textile and sewn strain sensors.", ["4 joint papers"], "alt", hon="Dr.", title="Lecturer")}
 {person("XH", "Xiaoyu Han", "College of Textiles and Apparel, Quanzhou Normal University, China &middot; formerly Shinshu University, Japan",
-        "Sewn textile sensors, Braille input recognition, electrothermal heating.", ["3 joint papers"])}
+        "Sewn textile sensors, Braille input recognition, electrothermal heating.", ["3 joint papers"], hon="Dr.", title="Lecturer")}
 {person("NH", "Nam-Tien Ha", "IntOr Lab, VinUniversity, Vietnam",
-        "Fiber-based wearable textile biosensors.", ["1 joint paper", "1 joint presentation"], "warm")}
+        "Fiber-based wearable textile biosensors.", ["1 joint paper", "1 joint presentation"], "warm", hon="Mr.")}
 {person("VN", "Van Nhat Nguyen", "Department of Materials Science and Engineering, National Tsing Hua University, Taiwan",
-        "", [], "alt")}
+        "", [], "alt", hon="Mr.")}
 {person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
-        "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", ["Upcoming project: advanced composite materials"])}
+        "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", ["Upcoming project: advanced composite materials"], hon="Dr.", title="Lecturer")}
 </div>
 
 @@COLLAB@@
@@ -410,19 +412,19 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
                [joint(4)], "alt", title="Professor",
                roles="Vice Dean; Chair of the College Professors&rsquo; Committee; Deputy Secretary-General of the Fujian Textile Engineering Society."),
         collab("YZ", "Yinjia Zhang", "College of Textiles and Apparel, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
-               [joint(6)], "alt"),
+               [joint(6)], "alt", title="Lecturer"),
         collab("XH", "Xinghua Hong", "State Key Laboratory of Bio-based Fiber Materials, Zhejiang Sci-Tech University",
-               [joint(3)], "alt"),
+               [joint(3)], "alt", title="Associate Professor"),
         collab("SC", "Si Chen", "Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
-               [joint(1)], "alt"),
+               [joint(1)], "alt", title="Lecturer"),
         collab("FL", "Fang Li", "Zhongyuan University of Technology, Zhengzhou &middot; formerly Shinshu University, Japan",
-               [joint(1)], "alt"),
+               [joint(1)], "alt", title="Lecturer"),
         collab("KC", "Kun Chen", "Zhejiang Sci-Tech University, Hangzhou",
-               [joint(1)], "alt"),
+               [joint(1)], "alt", title="Lecturer"),
         collab("XS", "Xiuping Su", "College of Textile, Apparel and Art Design, Shaoxing Institute of Technology",
-               [joint(1)], "alt"),
+               [joint(1)], "alt", title="Lecturer"),
         collab("YW", "Yiwen Wang", "College of Textile and Clothing, Xinjiang University",
-               [joint(1)], "alt"),
+               [joint(1)], "alt", title="Lecturer"),
     ]),
 ]) + "\n"
 team = team.replace("@@COLLAB@@", collaborators)

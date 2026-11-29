@@ -332,7 +332,7 @@ ideas into research with real impact, followed by my collaborators.</p>
 
 <h2>Close colleagues</h2>
 <div class="people">
-{person("WZ", "Weili Zhao", "State Key Laboratory of Bio-based Fiber Materials, Zhejiang Sci-Tech University, China &middot; formerly Shinshu University, Japan",
+{person("WZ", "Weili Zhao", "State Key Laboratory of Bio-based Fiber Materials and College of Textile Science and Engineering, Zhejiang Sci-Tech University, China &middot; formerly Shinshu University, Japan",
         "Textile pressure and strain sensors, electronic skin, pulse-wave monitoring.", ["14 joint papers"], photo="weili-zhao.jpg", hon="Dr.", title="Lecturer")}
 {person("TL", "Tien Nu Hoang Lo", "Center for Materials Innovation and Technology and College of Engineering and Computer Science, VinUniversity, Vietnam",
         "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm", hon="Dr.", title="Researcher")}
@@ -346,7 +346,7 @@ ideas into research with real impact, followed by my collaborators.</p>
         "Fiber-based wearable textile biosensors.", ["1 joint paper", "1 joint presentation"], "warm", hon="Mr.")}
 {person("VN", "Van Nhat Nguyen", "Department of Materials Science and Engineering, National Tsing Hua University, Taiwan",
         "", [], "alt", hon="Mr.")}
-{person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
+{person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Key Laboratory of Advanced Textile Materials and Manufacturing Technology (Ministry of Education), and Shengzhou Innovation Research Institute, Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
         "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", ["Upcoming project: advanced composite materials"], hon="Dr.", title="Lecturer")}
 </div>
 
@@ -395,7 +395,7 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
         collab("QN", "Qing-Qing Ni", "Zhejiang Sci-Tech University, China &middot; Shinshu University, Japan",
                ["M.Eng. advisor", joint(1)], title="Distinguished Professor; Professor Emeritus, Shinshu University",
                roles="Deputy Director of the Zhejiang Provincial Innovation Center of Advanced Textile Technology; former Head of the Department of Mechanical and Robotics Engineering, Shinshu University."),
-        collab("HX", "Hong Xia", "Shinshu University",
+        collab("HX", "Hong Xia", "Department of Mechanical Engineering and Robotics, Shinshu University",
                [joint(1)], title="Researcher"),
     ]),
     country("cn", "China", [
@@ -414,17 +414,17 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
         collab("LC", "Lina Cui", "College of Textiles and Apparel and Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(4)], "alt", hon="Prof.",
                roles="Vice Dean; Chair of the College Professors&rsquo; Committee; Deputy Secretary-General of the Fujian Textile Engineering Society."),
-        collab("YZ", "Yinjia Zhang", "College of Textiles and Apparel, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
+        collab("YZ", "Yinjia Zhang", "College of Textiles and Apparel and Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(6)], "alt", title="Lecturer"),
-        collab("XH", "Xinghua Hong", "State Key Laboratory of Bio-based Fiber Materials, Zhejiang Sci-Tech University",
+        collab("XH", "Xinghua Hong", "State Key Laboratory of Bio-based Fiber Materials and College of Textile Science and Engineering, Zhejiang Sci-Tech University",
                [joint(3)], "alt", title="Associate Professor"),
         collab("SC", "Si Chen", "Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt", title="Lecturer"),
         collab("FL", "Fang Li", "International Joint Laboratory of New Textile Materials and Textiles of Henan Province, Zhongyuan University of Technology, Zhengzhou &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt", title="Lecturer"),
-        collab("KC", "Kun Chen", "Zhejiang Sci-Tech University, Hangzhou",
+        collab("KC", "Kun Chen", "State Key Laboratory of Bio-based Fiber Materials and College of Textile Science and Engineering, Zhejiang Sci-Tech University, Hangzhou",
                [joint(1)], "alt", title="Lecturer"),
-        collab("XS", "Xiuping Su", "College of Textile, Apparel and Art Design, Shaoxing Institute of Technology",
+        collab("XS", "Xiuping Su", "College of Textile, Apparel and Art Design, and Key Laboratory of Functional Fibers and Intelligent Textiles, Shaoxing Institute of Technology",
                [joint(1)], "alt", title="Lecturer"),
         collab("YW", "Yiwen Wang", "College of Textile and Clothing, Xinjiang University &middot; Fujian Key Laboratory of Novel Functional Textile Fibers and Materials, Minjiang University",
                [joint(1)], "alt", title="Lecturer"),

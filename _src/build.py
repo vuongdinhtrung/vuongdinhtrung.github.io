@@ -415,8 +415,6 @@ collaborators = '\n<h2 id="collaborators">Collaborators</h2>\n\n' + "\n\n".join(
                [joint(3)], "alt"),
         collab("SC", "Si Chen", "Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt"),
-        collab("HW", "Hao Wang", "Department of Textile and Garment, Anhui Vocational and Technical College, Hefei &middot; formerly Shinshu University, Japan",
-               [], "alt"),
         collab("FL", "Fang Li", "Zhongyuan University of Technology, Zhengzhou &middot; formerly Shinshu University, Japan",
                [joint(1)], "alt"),
         collab("KC", "Kun Chen", "Zhejiang Sci-Tech University, Hangzhou",

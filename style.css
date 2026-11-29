@@ -285,3 +285,14 @@ footer{font-size:13.5px}
   .jc-name{font-size:12px}
   .jc-credit{margin-top:6px}
 }
+
+/* ---------- news items with a proof image ---------- */
+.row.news{grid-template-columns:120px minmax(0,1fr) 240px;align-items:start}
+.nimg{display:block;line-height:0;border-radius:6px}
+.nimg img{display:block;width:240px;max-width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#fff;transition:box-shadow .15s}
+.nimg:hover img,.nimg:focus-visible img{box-shadow:0 4px 14px rgba(0,0,0,.14)}
+@media (max-width:760px){
+  .row.news{grid-template-columns:120px minmax(0,1fr)}
+  .row.news .nimg{grid-column:2;margin-top:6px}
+  .nimg img{width:100%;max-width:320px}
+}

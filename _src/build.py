@@ -659,7 +659,7 @@ news = f"""
 <h1>In the news</h1>
 <p class="lead">Media coverage of our research and activities.</p>
 {news_rows([
-    ("Nov 2026", '<a href="news/cmit-outstanding-member-certificate.webp"><b>Recognized as an Outstanding Member of CMIT</b></a><span class="sub">Center for Materials Innovation and Technology (CMIT), VinUniversity &middot; Certificate of Outstanding Member, &ldquo;Celebrating One Year Together&rdquo;, in appreciation of contributions that helped shape CMIT&rsquo;s first year</span>',
+    ("Nov 2026", '<a href="https://cmit.vinuni.edu.vn/celebrating-one-year-of-cmit-turning-vision-into-impact-%f0%9f%8e%89%e2%9c%a8/"><b>Recognized as an Outstanding Member of CMIT</b></a><span class="sub">Center for Materials Innovation and Technology (CMIT), VinUniversity &middot; Certificate of Outstanding Member, &ldquo;Celebrating One Year Together&rdquo;, in appreciation of contributions that helped shape CMIT&rsquo;s first year</span>',
      "news-cmit-certificate", "news/cmit-outstanding-member-certificate.webp", "Certificate of Outstanding Member from CMIT, VinUniversity, presented to Vuong Dinh Trung"),
     ("Oct 2026", '<a href="https://mp.weixin.qq.com/s/EpFu_jx-Ac0hmXq3cx1Igg"><b>Controllable-Microcrack MXene Bionic Electronic Skin: High-Fidelity Pulse Acquisition for Early Warning of Vascular Health</b></a><span class="sub"><i>Advanced Fiber Materials</i> official WeChat account (in Chinese) &middot; on our skin-inspired electronic skin with controllable microcracks for high-fidelity pulse-wave monitoring</span>',
      "news-afm-wechat", "https://mp.weixin.qq.com/s/EpFu_jx-Ac0hmXq3cx1Igg", "Advanced Fiber Materials WeChat article on the electronic-skin paper"),

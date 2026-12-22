@@ -308,3 +308,6 @@ footer{font-size:13.5px}
   .shot{max-width:460px}
 }
 @media (max-width:600px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- lists with longer labels (outreach): keeps "Leading Guest Editor" on one line ---------- */
+@media (min-width:601px){.cv.wide>.row{grid-template-columns:145px minmax(0,1fr)}}

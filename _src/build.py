@@ -85,8 +85,8 @@ def icons():
 </div>"""
 
 
-def rows(items):
-    out = ['<div class="cv">']
+def rows(items, cls=""):
+    out = [f'<div class="cv{" " + cls if cls else ""}">']
     for when, what in items:
         out.append(f'  <div class="row"><div class="when">{when}</div><div class="what">{what}</div></div>')
     out.append("</div>")
@@ -627,9 +627,9 @@ outreach = f"""
 
 <h2>Editorial &amp; peer review</h2>
 {rows([
-    ("Leading Guest Editor", '<b>MDPI <i>Polymers</i></b>, upcoming Special Issue &ldquo;Advanced Polymer Materials for Electronics and Smart Devices&rdquo;'),
+    ("Leading Guest Editor", '<b>MDPI <i>Polymers</i></b>, Special Issue &ldquo;Advanced Polymer Materials for Electronics and Smart Devices&rdquo;'),
     ("Reviewer", '<span class="sub" style="margin-bottom:6px">Journals listed on <a href="' + LINKS['orcid'] + '">ORCID</a></span><div class="jchips"><span class="jchip"><i>ACS Applied Polymer Materials</i></span><span class="jchip"><i>Advanced Fiber Materials</i></span><span class="jchip"><i>Advanced Functional Materials</i></span><span class="jchip"><i>Advanced Materials Technologies</i></span><span class="jchip"><i>Applied Physics A</i></span><span class="jchip"><i>Carbon</i></span><span class="jchip"><i>Chemical Engineering Journal</i></span><span class="jchip"><i>Composites Part B: Engineering</i></span><span class="jchip"><i>iScience</i></span><span class="jchip"><i>Journal of Alloys and Compounds</i></span><span class="jchip"><i>Journal of Hazardous Materials Advances</i></span><span class="jchip"><i>Micromachines</i></span><span class="jchip"><i>Nano Energy</i></span><span class="jchip"><i>Nanomaterials</i></span><span class="jchip"><i>RSC Advances</i></span><span class="jchip"><i>Sensors</i></span><span class="jchip"><i>Soft Science</i></span><span class="jchip"><i>Surfaces and Interfaces</i></span></div>'),
-])}
+], "wide")}
 
 <h2>Service &amp; events</h2>
 {rows([
@@ -637,19 +637,19 @@ outreach = f"""
     ("2026", '<b>Scientific Research Talent Camp: Smart Sensing Materials</b>, Vingroup Innovation Foundation: Instructor'),
     ("2024", '<b>2nd Viet Nam Symposium on Scientific Computation and Modeling</b>, VinUniversity: On-site Assistant'),
     ("2024", '<b>MOU between CEI (VinUniversity) and IFES (Shinshu University)</b>: Liaison'),
-])}
+], "wide")}
 
 <h2>Curriculum development</h2>
 {rows([
     ("2026", '<b>Soft Materials and Flexible Electronics</b><span class="sub">MSc in Materials Science, VinUniversity &middot; Course Developer</span>'),
     ("2026", '<b>Organic Semiconductors</b><span class="sub">MSc in Materials Science, VinUniversity &middot; Course Developer</span>'),
-])}
+], "wide")}
 
 <h2>Professional memberships</h2>
 {rows([
     ("2026 &ndash;", 'Member, Institute of Electrical and Electronics Engineers (IEEE)'),
     ("2026 &ndash;", 'Member, Vietnam Physical Society (VPS)'),
-])}
+], "wide")}
 """
 
 # =====================================================================
@@ -659,6 +659,8 @@ news = f"""
 <h1>In the news</h1>
 <p class="lead">Media coverage of our research and activities.</p>
 {news_rows([
+    ("Dec 2026", '<a href="news/polymers-guest-editor-certificate.webp"><b>Appointed Guest Editor of a Special Issue in <i>Polymers</i></b></a><span class="sub">MDPI &middot; &ldquo;Advanced Polymer Materials for Electronics and Smart Devices&rdquo; &middot; Certificate of Service, December 2026</span>',
+     "news-polymers-certificate", "news/polymers-guest-editor-certificate.webp", "MDPI Certificate of Service presented to Dr. Vuong Dinh Trung as Guest Editor of a Polymers Special Issue"),
     ("Dec 2026", '<a href="https://scijournalfinder.com/"><b>Released SCI Journal Finder</b></a><span class="sub">scijournalfinder.com &middot; a free platform for checking any journal before you submit: SCI, SCIE and Nature Index status, impact factor, quartile and top % for over 33,000 journals in Web of Science and Scopus (more than 92,000 journals listed in all), warning lists, and journals found from a manuscript&rsquo;s abstract</span>',
      "news-scijournalfinder", "https://scijournalfinder.com/", "Home page of SCI Journal Finder"),
     ("Nov 2026", '<a href="https://cmit.vinuni.edu.vn/celebrating-one-year-of-cmit-turning-vision-into-impact-%f0%9f%8e%89%e2%9c%a8/"><b>Recognized as an Outstanding Member of CMIT</b></a><span class="sub">Center for Materials Innovation and Technology (CMIT), VinUniversity &middot; Certificate of Outstanding Member, &ldquo;Celebrating One Year Together&rdquo;, in appreciation of contributions that helped shape CMIT&rsquo;s first year</span>',

@@ -329,8 +329,8 @@ def person(initials, name, aff, meta, tags, cls="", photo=None, hon="", title=""
 team = f"""
 <h1>Team</h1>
 <p class="lead">I do not run a lab yet. Below are the colleagues I work with most closely, with whom I have grown shared
-ideas into research with real impact, followed by my collaborators and co-authors: the people I have carried out projects
-or published papers with, grouped by country.</p>
+ideas into research with real impact, then the student I mentor, and then my collaborators and co-authors: the people
+I have carried out projects or published papers with, grouped by country.</p>
 
 <h2>Close colleagues</h2>
 <div class="people">
@@ -340,8 +340,6 @@ or published papers with, grouped by country.</p>
         "Multimaterial fibers, droplet microfluidics, organic electronics.", ["2 joint papers"], "warm", hon="Dr.", title="Researcher")}
 {person("NN", "Nguyen Thi Phuong Nhung", "Petroleum Engineering Department, Petroleum Faculty, PetroVietnam University, Vietnam",
         "Surface chemistry, lab-on-chip, micro/nanostructured superhydrophobic and superomniphobic surfaces.", [], hon="Dr.", title="Lecturer")}
-{person("YS", "Yanyan Sun", "School of Textile and Garment, Anhui Polytechnic University, China &middot; formerly Shinshu University, Japan",
-        "Textile and sewn strain sensors.", ["4 joint papers"], "alt", hon="Dr.", title="Lecturer")}
 {person("XH", "Xiaoyu Han", "College of Textiles and Apparel, Quanzhou Normal University, China &middot; formerly Shinshu University, Japan",
         "Sewn textile sensors, Braille input recognition, electrothermal heating.", ["3 joint papers"], hon="Dr.", title="Lecturer")}
 {person("NH", "Nam-Tien Ha", "IntOr Lab, VinUniversity, Vietnam",
@@ -350,6 +348,12 @@ or published papers with, grouped by country.</p>
         "", [], "alt", hon="Mr.")}
 {person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Key Laboratory of Advanced Textile Materials and Manufacturing Technology (Ministry of Education), and Shengzhou Innovation Research Institute, Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
         "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", [], hon="Dr.", title="Lecturer")}
+</div>
+
+<h2>Mentoring</h2>
+<div class="people">
+{person("GH", "Gia-Bao Hoang", "Department of Mechanical and Robotics Engineering, Shinshu University, Japan",
+        "Research topic: multiscale simulation and machine-learning design for smart sensors and smart materials.", [], title="Graduate Student")}
 </div>
 
 @@COLLAB@@
@@ -431,6 +435,8 @@ collaborators = '\n<h2 id="collaborators">Collaborators and co-authors</h2>\n\n'
                roles="Vice Dean; Chair of the College Professors&rsquo; Committee; Deputy Secretary-General of the Fujian Textile Engineering Society."),
         collab("YZ", "Yinjia Zhang", "College of Textiles and Apparel and Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
                [joint(6)], "alt", title="Lecturer"),
+        collab("YS", "Yanyan Sun", "School of Textile and Garment, Anhui Polytechnic University &middot; formerly Shinshu University, Japan",
+               [joint(4)], "alt", title="Lecturer"),
         collab("XH", "Xinghua Hong", "State Key Laboratory of Bio-based Fiber Materials and College of Textile Science and Engineering, Zhejiang Sci-Tech University",
                [joint(3)], "alt", title="Associate Professor"),
         collab("SC", "Si Chen", "Key Laboratory of Clothing Materials of Universities in Fujian, Quanzhou Normal University &middot; formerly Shinshu University, Japan",
@@ -628,7 +634,7 @@ outreach = f"""
 <h2>Editorial &amp; peer review</h2>
 {rows([
     ("Leading Guest Editor", '<b>MDPI <i>Polymers</i></b>, Special Issue &ldquo;<a href="https://www.mdpi.com/journal/polymers/special_issues/UDG1O52LPT">Advanced Polymer Materials for Electronics and Smart Devices</a>&rdquo;'),
-    ("Reviewer", '<span class="sub" style="margin-bottom:6px">Journals listed on <a href="' + LINKS['orcid'] + '">ORCID</a></span><div class="jchips"><span class="jchip"><i>ACS Applied Polymer Materials</i></span><span class="jchip"><i>Advanced Fiber Materials</i></span><span class="jchip"><i>Advanced Functional Materials</i></span><span class="jchip"><i>Advanced Materials Technologies</i></span><span class="jchip"><i>Applied Physics A</i></span><span class="jchip"><i>Carbon</i></span><span class="jchip"><i>Chemical Engineering Journal</i></span><span class="jchip"><i>Composites Part B: Engineering</i></span><span class="jchip"><i>IEEE Sensors Letters</i></span><span class="jchip"><i>iScience</i></span><span class="jchip"><i>Journal of Alloys and Compounds</i></span><span class="jchip"><i>Journal of Hazardous Materials Advances</i></span><span class="jchip"><i>Micromachines</i></span><span class="jchip"><i>Nano Energy</i></span><span class="jchip"><i>Nanomaterials</i></span><span class="jchip"><i>RSC Advances</i></span><span class="jchip"><i>Sensors</i></span><span class="jchip"><i>Soft Science</i></span><span class="jchip"><i>Surfaces and Interfaces</i></span></div>'),
+    ("Reviewer", '<span class="sub" style="margin-bottom:6px">Journals listed on <a href="' + LINKS['orcid'] + '">ORCID</a></span><div class="jchips"><span class="jchip"><i>ACS Applied Polymer Materials</i></span><span class="jchip"><i>Advanced Fiber Materials</i></span><span class="jchip"><i>Advanced Functional Materials</i></span><span class="jchip"><i>Advanced Materials Technologies</i></span><span class="jchip"><i>Applied Physics A</i></span><span class="jchip"><i>Carbon</i></span><span class="jchip"><i>Chemical Engineering Journal</i></span><span class="jchip"><i>Composites Part B: Engineering</i></span><span class="jchip"><i>IEEE Sensors Letters</i></span><span class="jchip"><i>iScience</i></span><span class="jchip"><i>Journal of Alloys and Compounds</i></span><span class="jchip"><i>Journal of Hazardous Materials Advances</i></span><span class="jchip"><i>Journal of Science: Advanced Materials and Devices</i></span><span class="jchip"><i>Micromachines</i></span><span class="jchip"><i>Nano Energy</i></span><span class="jchip"><i>Nanomaterials</i></span><span class="jchip"><i>RSC Advances</i></span><span class="jchip"><i>Sensors</i></span><span class="jchip"><i>Soft Science</i></span><span class="jchip"><i>Surfaces and Interfaces</i></span></div>'),
 ], "wide")}
 
 <h2>Service &amp; events</h2>

@@ -328,9 +328,15 @@ def person(initials, name, aff, meta, tags, cls="", photo=None, hon="", title=""
 
 team = f"""
 <h1>Team</h1>
-<p class="lead">I do not run a lab yet. Below are the colleagues I work with most closely, with whom I have grown shared
-ideas into research with real impact, then the student I mentor, and then my collaborators and co-authors: the people
+<p class="lead">I do not run a lab yet. Below you will find the student I mentor, the colleagues I work with most closely,
+with whom I have grown shared ideas into research with real impact, and my collaborators and co-authors: the people
 I have carried out projects or published papers with, grouped by country.</p>
+
+<h2>Mentoring</h2>
+<div class="people">
+{person("GH", "Gia-Bao Hoang", "Department of Mechanical and Robotics Engineering, Shinshu University, Japan",
+        "Research topic: multiscale simulation and machine-learning design for smart sensors and smart materials.", [], title="Graduate Student")}
+</div>
 
 <h2>Close colleagues</h2>
 <div class="people">
@@ -348,12 +354,6 @@ I have carried out projects or published papers with, grouped by country.</p>
         "", [], "alt", hon="Mr.")}
 {person("LZ", "Lvtao Zhu", "College of Textile Science and Engineering (International Institute of Silk), Key Laboratory of Advanced Textile Materials and Manufacturing Technology (Ministry of Education), and Shengzhou Innovation Research Institute, Zhejiang Sci-Tech University, China &middot; formerly senior visiting scholar, Shinshu University, Japan",
         "Textile structural composites, impact dynamics of composites, high-performance fiber-reinforced composites.", [], hon="Dr.", title="Lecturer")}
-</div>
-
-<h2>Mentoring</h2>
-<div class="people">
-{person("GH", "Gia-Bao Hoang", "Department of Mechanical and Robotics Engineering, Shinshu University, Japan",
-        "Research topic: multiscale simulation and machine-learning design for smart sensors and smart materials.", [], title="Graduate Student")}
 </div>
 
 @@COLLAB@@
